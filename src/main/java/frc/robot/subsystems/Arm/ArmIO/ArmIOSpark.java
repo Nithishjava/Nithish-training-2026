@@ -11,6 +11,7 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.FeedbackSensor;
+import com.revrobotics.spark.SparkBase;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
@@ -77,27 +78,40 @@ public class ArmIOSpark implements ArmIO{
         
     }
 
+    @Override
     public void updateInputs(ArmIOInputs inputs){
-
+        inputs.data = new ArmIOData(
+            motor.getBusVoltage()>0? true:false,
+            encoder.getPosition(),
+            encoder.getVelocity(),
+            motor.getBusVoltage(),
+            motor.getOutputCurrent(),
+            motor.getMotorTemperature()
+        );
     }
 
-    // @Override why does doing @Override give error? <- Question(I might've asked it before but I forgot)
+    @Override // why does doing @Override give error? <- Question(I might've asked it before but I forgot)
     public void runPercentPower(double percent){
         motor.set(percent);
     }
 
+    @Override
     public void runVoltage(double voltage){
         motor.setVoltage(voltage);
     }
 
+
+    @Override
     public void runPosition(double position){
         controller.setSetpoint(position, ControlType.kPosition, ClosedLoopSlot.kSlot0);
     }
 
+    @Override
     public void stop(){
         motor.stopMotor();
     }
 
+    @Override
     public void setPID(double kP, double kI, double kD){
         config.closedLoop
             .pid(
@@ -108,6 +122,7 @@ public class ArmIOSpark implements ArmIO{
         motor.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
     }
 
+    @Override
     public void setkS(double kS){
         config.closedLoop.feedForward
             .kS(kS);
@@ -115,16 +130,23 @@ public class ArmIOSpark implements ArmIO{
         motor.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
     }
 
+    @Override
     public void setBrakeMode(IdleMode mode){
         config.idleMode(mode);
 
         motor.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
     }
 
+    @Override
     public void reset(){
         motor.clearFaults();
         motor.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
 
     }
+
+    // public SparkBase getMotor() {
+    //     // TODO Auto-generated method stub
+    //     throw new UnsupportedOperationException("Unimplemented method 'getMotor'");
+    // }
 
 }

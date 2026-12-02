@@ -18,19 +18,28 @@ import frc.robot.subsystems.Arm.ArmConstants;
 
 public interface ArmIO {
 
+    // public record ArmIOData(
+    //     boolean isConnected,
+    //     Angle position,
+    //     AngularVelocity velocity,
+    //     Voltage appliedVoltage,
+    //     Current current,
+    //     Temperature temprature
+    // ){}
+
     public record ArmIOData(
         boolean isConnected,
-        Angle position,
-        AngularVelocity velocity,
-        Voltage appliedVoltage,
-        Current current,
-        Temperature temprature
+        double position,
+        double velocity,
+        double appliedVoltage,
+        double current,
+        double temprature
     ){}
 
     @AutoLog
     public class ArmIOInputs{
         
-        public ArmIOData data = new ArmIOData(false, null, null, null, null, null);
+        public ArmIOData data;
 
 
     }

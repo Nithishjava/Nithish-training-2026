@@ -17,4 +17,5 @@ public class ArmConstants {
     public static final boolean isAbsoluteInverted = false;
     public static final double positionConversionFactor = Units.rotationsToDegrees(360);
     public static final double absoluteEncoderVelocityConversionFactor = Units.radiansToDegrees(Units.rotationsPerMinuteToRadiansPerSecond(360/60))/gearRatio;
+    public static final double ARM_INIT_POS = 20000;
 }
